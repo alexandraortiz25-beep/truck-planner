@@ -16,4 +16,4 @@ https://open-meteo.com/en/docs
 
 ## Live site
 
-https://YOUR-USERNAME.github.io/truck-planner/
+https://alexandraortiz25-beep.github.io/truck-planner/
