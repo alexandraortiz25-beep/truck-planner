@@ -61,3 +61,52 @@ async function getForecast() {
 
 // Button event
 forecastButton.addEventListener("click", getForecast);
+
+// Ask the Truck
+const questionBox = document.getElementById("question");
+const askButton = document.getElementById("ask-btn");
+const answerBox = document.getElementById("answer");
+
+async function askTruck() {
+    const question = questionBox.value.trim();
+
+    if (!question) {
+    answerBox.textContent = "Please enter a question.";
+    return;
+    }
+
+    answerBox.textContent = "Thinking...";
+    askButton.disabled = true;
+
+    try {
+    const response = await fetch(
+    "https://proxy-key-j9ii.onrender.com/chat",
+    {
+    method: "POST",
+    headers: {
+    "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+    message: question,
+    system: "You are Truck Planner, a helpful assistant. Give practical advice to truck drivers about parking locations, weather, and safe parking decisions. Keep answers clear and concise."
+    })
+    }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+    throw new Error(data.error || "Something went wrong.");
+    }
+
+    answerBox.textContent = data.reply;
+
+    } catch (error) {
+    console.error(error);
+    answerBox.textContent = error.message;
+    } finally {
+    askButton.disabled = false;
+    }
+}
+
+askButton.addEventListener("click", askTruck);
